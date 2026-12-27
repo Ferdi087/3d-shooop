@@ -1,0 +1,260 @@
+=====================================================================
+  3d-shooop – ANLEITUNG (Hochladen, Konfigurieren, Pflegen)
+=====================================================================
+
+INHALT
+  1. Was ist alles dabei?
+  2. Alles ändern: die Datei shop.config.js
+  3. Bilder einbinden (GitHub)
+  4. Neues Produkt hinzufügen
+  5. Auf GitHub Pages hochladen (einmalig, ca. 10 Minuten)
+  6. Nach dem Hochladen: Adresse eintragen (wichtig für Google)
+  7. SEO – damit ihr bei Google & Co. gefunden werdet
+  8. Bots & KI-Agenten
+  9. Google Übersetzer
+ 10. Sicherheit – es steht nichts Geheimes im Code
+ 11. Rechtliches
+ 12. Lokal testen (optional)
+
+
+---------------------------------------------------------------------
+1. WAS IST ALLES DABEI?
+---------------------------------------------------------------------
+  shop.config.js            <- DIE Datei zum Ändern (Produkte, Preise, Links, Texte, FAQ …)
+  public/images/            <- hier kannst du Bilder ablegen
+  scripts/generate.mjs      erzeugt automatisch SEO-Daten, agent.html, llms.txt,
+                            products.json, robots.txt, sitemap.xml
+  src/                      der Programmcode der Seite (musst du nicht anfassen)
+  .github/workflows/        automatisches Veröffentlichen auf GitHub Pages
+  ANLEITUNG.txt             diese Datei
+
+
+---------------------------------------------------------------------
+2. ALLES ÄNDERN: shop.config.js
+---------------------------------------------------------------------
+Die Datei ist von oben nach unten kommentiert. Die wichtigsten Stellen:
+
+  shop.url                  Dein eBay-Shop. Hierhin führen "Zum eBay-Shop"-Buttons.
+  site.url                  Adresse der fertigen Seite (siehe Punkt 6).
+  images.base               Wo deine Bilder liegen (siehe Punkt 3).
+  products[]                Alle Produkte.
+     buyUrl                 Hierhin wird nach Klick auf "Bei eBay kaufen" weitergeleitet
+                            (z. B. der konkrete eBay-Artikellink).
+     unitPrice              Preis pro Stück OHNE Rabatt, z. B. 0.20 (Punkt statt Komma!).
+     bundles                Die Mengen + Rabatt in Prozent:
+                              { qty: 25, discount: 10 }  => 25 Stück, 10 % Rabatt
+                            Der Preis wird automatisch berechnet und überall
+                            (Seite, Google-Daten, agent.html) angezeigt.
+     Pro Bundle optional:   price: 3.99          fester Preis statt Berechnung
+                            buyUrl: "https://…"  eigener eBay-Link nur für dieses Bundle
+                            badge: "Beliebt"     kleines Label
+                            soldOut: true        als nicht verfügbar markieren
+     enabled: false         blendet ein Produkt aus, ohne es zu löschen.
+  hero / guide / faq / texts  Alle sichtbaren Texte der Seite.
+  agentRedirect             Bot-/KI-Weiterleitung ein/aus (siehe Punkt 8).
+  legal                     Impressum + Datenschutz (siehe Punkt 11).
+
+Aktuelle Preise (Startwerte, einfach anpassen):
+  10 Stück 2,00 €  |  25 Stück 4,50 €  |  50 Stück 8,00 €  |  100 Stück 14,00 €
+  (0 % / 10 % / 20 % / 30 % Rabatt bei 0,20 € Grundpreis pro Stück)
+  Denk daran, eBay-Gebühren und Versandkosten bei deinem Preis einzurechnen.
+
+Änderungen auf GitHub machen: Datei im Repository öffnen -> Stift-Symbol
+(Edit) -> ändern -> "Commit changes". Nach ca. 1-2 Minuten ist die Seite
+automatisch aktualisiert.
+
+Achtung: Texte stehen in Anführungszeichen "…". Kommas und geschweifte
+Klammern { } nicht versehentlich löschen. Wenn etwas kaputt geht, siehst du
+im Reiter "Actions" einen roten Haken und die alte Seite bleibt online.
+
+
+---------------------------------------------------------------------
+3. BILDER EINBINDEN (GITHUB)
+---------------------------------------------------------------------
+Variante A – Bilder im selben Repository (einfachste Variante)
+  1. Lade deine Bilder in den Ordner  public/images/  hoch
+     (Repository -> Ordner öffnen -> "Add file" -> "Upload files").
+  2. In shop.config.js:   images: { base: "images/" }
+  3. Beim Produkt:        images: ["bricklock-1.jpg", "bricklock-2.jpg"]
+
+Variante B – Bilder aus einem beliebigen GitHub-Repository
+  1. Bilder in ein Repo hochladen, z. B. Ordner "images" im Branch "main".
+  2. In shop.config.js:
+       images: { base: "https://raw.githubusercontent.com/DEIN-NAME/DEIN-REPO/main/images/" }
+  3. Beim Produkt nur die Dateinamen eintragen: images: ["bricklock-1.jpg"]
+
+Variante C – einzelne komplette URL
+  images: ["https://raw.githubusercontent.com/DEIN-NAME/DEIN-REPO/main/images/foto.jpg"]
+  (Volle URLs funktionieren immer, auch gemischt mit Dateinamen.)
+
+Tipps:
+  - Das erste Bild ist das Hauptbild, alle weiteren erscheinen als kleine Vorschau.
+  - Jedes Format ist okay (quer, hoch, quadratisch). Bilder werden nie
+    abgeschnitten oder verzerrt, sondern in einen ruhigen, quadratischen Rahmen gesetzt.
+  - Dateinamen am besten klein schreiben, ohne Leerzeichen und Umlaute.
+  - Empfehlung: ca. 1600 px, JPG oder WebP, unter 400 KB.
+  - Solange kein Bild eingetragen ist (oder ein Link nicht lädt), zeigt die
+    Seite automatisch einen Platzhalter.
+
+
+---------------------------------------------------------------------
+4. NEUES PRODUKT HINZUFÜGEN
+---------------------------------------------------------------------
+  1. In shop.config.js den Bereich "products: [ … ]" suchen.
+  2. Einen kompletten Block  { id: "bricklock-light", … }  kopieren
+     (von der öffnenden { bis zur schließenden },) und direkt dahinter einfügen.
+  3. Wichtig: "id" muss einmalig sein (nur Kleinbuchstaben, Zahlen, Bindestrich).
+  4. Name, Texte, Bilder, unitPrice, bundles und buyUrl anpassen.
+  5. Speichern/Commit. Fertig – Produkt erscheint auf der Seite, in den
+     Google-Daten, in agent.html, llms.txt und products.json.
+  (Optional: bei "guide" -> "items" einen Eintrag für die Entscheidungshilfe ergänzen.)
+
+
+---------------------------------------------------------------------
+5. AUF GITHUB PAGES HOCHLADEN (einmalig)
+---------------------------------------------------------------------
+  1. Konto auf https://github.com anlegen / einloggen.
+  2. Oben rechts "+" -> "New repository". Name z. B. "3d-shooop",
+     Sichtbarkeit "Public". Erstellen.
+  3. Alle Dateien dieses Projekts hochladen (NICHT den Ordner node_modules
+     und NICHT dist):
+        "uploading an existing file" -> Dateien/Ordner per Drag & Drop hineinziehen
+        -> "Commit changes".
+     ACHTUNG: Der versteckte Ordner ".github" wird beim Drag & Drop manchmal
+     übersprungen. Prüfe, ob im Repository  .github/workflows/deploy.yml  existiert.
+     Falls nicht: "Add file" -> "Create new file" -> als Name genau
+        .github/workflows/deploy.yml
+     eintippen (die Schrägstriche legen die Ordner an), den Inhalt der Datei aus
+     diesem Projekt einkopieren und committen.
+     (Mit Git geht es so:  git init, git add -A, git commit -m "start",
+      git branch -M main, git remote add origin <URL>, git push -u origin main)
+  4. Im Repository: Settings -> Pages -> "Build and deployment" ->
+     Source: "GitHub Actions".
+  5. Reiter "Actions": Der Lauf "Website veröffentlichen" startet automatisch.
+     Nach ca. 1-2 Minuten steht dort grün die Adresse, normalerweise
+        https://DEIN-NAME.github.io/3d-shooop/
+  6. Ab jetzt gilt: Jede Änderung (z. B. an shop.config.js) wird automatisch live gestellt.
+
+Eigene Domain (optional): Settings -> Pages -> "Custom domain". Zusätzlich beim
+Domain-Anbieter einen CNAME auf DEIN-NAME.github.io setzen. Der Branch-Name
+muss "main" sein (sonst im Workflow "branches: [main]" anpassen).
+
+Alternative ohne Actions (nur wenn du Node.js lokal installiert hast):
+  npm install
+  node scripts/generate.mjs
+  npm run build
+  -> den INHALT des Ordners "dist" in ein Repository hochladen und unter
+     Settings -> Pages "Deploy from a branch" (main / root) wählen.
+  Bei jeder Änderung an shop.config.js diese drei Schritte wiederholen.
+
+
+---------------------------------------------------------------------
+6. NACH DEM HOCHLADEN: ADRESSE EINTRAGEN (WICHTIG)
+---------------------------------------------------------------------
+Trage in shop.config.js unter site.url deine echte Adresse ein, z. B.
+    url: "https://dein-name.github.io/3d-shooop",
+(ohne "/" am Ende). Erst dann werden Canonical-Link, Sitemap und die
+Vorschau beim Teilen (WhatsApp, Facebook …) erzeugt.
+
+
+---------------------------------------------------------------------
+7. SEO – GEFUNDEN WERDEN
+---------------------------------------------------------------------
+Bereits eingebaut:
+  - sauberer Titel, Beschreibung, Keywords, Canonical, Open-Graph/Twitter-Vorschau
+  - strukturierte Daten (schema.org: Organisation, Produkte mit Preisen/Bundles, FAQ)
+  - sämtlicher Text auch ohne JavaScript im HTML (wird von Suchmaschinen und
+    einfachen Crawlern gelesen)
+  - sitemap.xml, robots.txt, llms.txt, products.json
+  - schnelle, leichte Seite, mobil optimiert, gute Lesbarkeit/Barrierefreiheit
+
+Was DU noch tun solltest:
+  1. Google Search Console (https://search.google.com/search-console) ->
+     Property mit deiner Adresse hinzufügen -> "Sitemaps" -> sitemap.xml eintragen
+     -> bei "URL-Prüfung" die Startseite zur Indexierung anfordern.
+     Das Gleiche bei Bing Webmaster Tools.
+  2. Wichtig bei Adressen wie dein-name.github.io/3d-shooop/: robots.txt und
+     sitemap.xml werden von Suchmaschinen nur im Hauptverzeichnis einer Domain
+     gelesen. Besser ist daher eine EIGENE DOMAIN (z. B. 3d-shooop.de) oder ein
+     Repository mit dem Namen  DEIN-NAME.github.io  (dann liegt die Seite direkt im Hauptverzeichnis).
+  3. Verlinke die Seite in deinem eBay-Profil/Angeboten (Beschreibung "Über mich")
+     und in Social Media. Externe Links sind der stärkste Rankingfaktor.
+  4. Gute eigene Produktfotos + aussagekräftige Texte in shop.config.js pflegen.
+  Hinweis: Niemand kann ein bestimmtes Google-Ranking garantieren – die
+  technische Basis ist aber vollständig.
+
+
+---------------------------------------------------------------------
+8. BOTS & KI-AGENTEN
+---------------------------------------------------------------------
+  - Erkannte KI-Crawler/Agenten (z. B. GPTBot, ClaudeBot, PerplexityBot,
+    Google-Extended, CCBot, außerdem curl/python-requests u. ä.) werden von der
+    Startseite automatisch auf  agent.html  geleitet: schlankes, reines HTML mit
+    allen Produkten, Bundles, Preisen und Kauf-Links, ohne Layout-Ballast.
+  - Zusätzlich gibt es  llms.txt  (Kurzfassung für KI-Modelle) und  products.json
+    (strukturierte Daten). Die Startseite verweist per <link rel="alternate"> darauf.
+  - Normale Suchmaschinen (Googlebot, Bingbot …) werden NICHT umgeleitet, sondern
+    sehen die normale Seite. Das ist Absicht: Suchmaschinen sollen für alle
+    Besucher dasselbe sehen, sonst droht Abstrafung wegen "Cloaking".
+    Mit agentRedirect.redirectSearchEngines = true änderbar (nicht empfohlen).
+  - Menschen sehen die normale Seite. Wer manuell agent.html öffnet, kommt mit
+    dem Link "Normale Website anzeigen" zurück (hängt ?human=1 an).
+  - Ehrlicher Hinweis: GitHub Pages ist ein statischer Server und kann nicht
+    serverseitig am User-Agent unterscheiden. Die Erkennung läuft deshalb im
+    Browser per kleinem Skript. Viele KI-Crawler führen kein JavaScript aus – die
+    lesen dann direkt den vollständigen HTML-Text der Startseite, der ebenfalls
+    sauber strukturiert ist. In beiden Fällen bekommen sie alle Daten.
+  - Ausschalten: agentRedirect.enabled = false.
+
+
+---------------------------------------------------------------------
+9. GOOGLE ÜBERSETZER
+---------------------------------------------------------------------
+  - Alle sichtbaren Texte sind echter Text im Dokument (keine Texte in Bildern,
+    keine per CSS eingeblendeten Texte) – deshalb wird alles übersetzt.
+  - Die Seite ist mit lang="de" gekennzeichnet, damit Chrome/Google die
+    Ausgangssprache korrekt erkennt.
+  - Es ist ein Schutz eingebaut, damit die Seite beim automatischen Übersetzen
+    nicht abstürzt (bekanntes Problem bei Seiten mit React).
+  - Der Markenname "3d-shooop" ist als "nicht übersetzen" markiert.
+  - Eigene neue Texte immer in shop.config.js schreiben, nie in Grafiken einbauen.
+  - Preise werden im deutschen Format angezeigt (z. B. 4,50 €) – das ist
+    international verständlich.
+
+
+---------------------------------------------------------------------
+10. SICHERHEIT – NICHTS GEHEIMES IM CODE
+---------------------------------------------------------------------
+  - Die Seite ist komplett statisch: kein Server, keine Datenbank, keine API-Keys,
+    keine Zahlungsabwicklung (bezahlt wird bei eBay).
+  - Alles in diesem Projekt wird öffentlich. Deshalb stehen darin keine
+    Einkaufs-/Herstellungskosten, keine Passwörter und keine Zugangsdaten.
+    Schreibe sie auch später NIE in shop.config.js oder andere Dateien.
+  - Die Seite setzt keine Cookies und lädt keine fremden Schriften oder Tracker.
+  - Externe Links sind mit rel="noopener noreferrer" abgesichert.
+  - Aktiviere bei GitHub die Zwei-Faktor-Authentifizierung für dein Konto.
+
+
+---------------------------------------------------------------------
+11. RECHTLICHES
+---------------------------------------------------------------------
+  - Als gewerblicher Verkäufer brauchst du in Deutschland ein vollständiges
+    Impressum. Trage in shop.config.js unter legal.impressum deine Angaben ein
+    (Name, ladungsfähige Anschrift, E-Mail, ggf. USt-IdNr.). Aktuell stehen dort
+    nur Platzhalter – ändere das vor dem Livegang!
+  - Der Datenschutztext unter legal.privacy ist ein Muster für diese Seite
+    (keine Cookies, Hosting bei GitHub, Weiterleitung zu eBay). Prüfe ihn und
+    passe ihn an. Das ist keine Rechtsberatung.
+  - Der Hinweis, dass LEGO® eine Marke der LEGO Gruppe ist und der Shop nicht mit ihr
+    verbunden ist, steht im Footer (texts.trademark). Bitte beibehalten.
+    Verwende in deinen Texten bevorzugt "kompatibel mit LEGO®-Steinen".
+
+
+---------------------------------------------------------------------
+12. LOKAL TESTEN (OPTIONAL)
+---------------------------------------------------------------------
+  Voraussetzung: Node.js 20 oder neuer.
+    npm install
+    node scripts/generate.mjs     (nach jeder Änderung an shop.config.js)
+    npm run dev                   Vorschau unter http://localhost:5173
+    npm run build                 fertige Seite im Ordner dist

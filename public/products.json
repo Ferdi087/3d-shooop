@@ -1,0 +1,153 @@
+{
+  "shop": {
+    "name": "3d-shooop",
+    "url": "https://www.ebay.de/usr/3d-shooop",
+    "website": null
+  },
+  "currency": "EUR",
+  "language": "de",
+  "updated": "2026-12-27",
+  "note": "Kauf erfolgt über eBay (buyUrl). Preise sind Gesamtpreise pro Bundle, ohne Versand.",
+  "products": [
+    {
+      "id": "bricklock",
+      "sku": "BL-STD",
+      "name": "BrickLock",
+      "tagline": "Der stabile Verbinder für zwei Standard-Steine.",
+      "description": "Der BrickLock verbindet zwei Standard-Steine an den Löchern auf der Unterseite – schnell, fest und ohne Kleber. Er ist etwas dicker als die Light-Variante und hält deshalb besonders gut. Das eingebaute Loch sorgt dafür, dass du ihn mit einer Schere oder einem ähnlichen Werkzeug zur Not wieder herausholen kannst.",
+      "features": [
+        "Verbindet zwei Standard-Steine an der Unterseite",
+        "Dicker, dadurch besonders fester Halt",
+        "Ideal für längere Konstruktionen",
+        "Integriertes Loch zum Herausholen mit Schere oder Werkzeug",
+        "3D-gedruckt, kompatibel mit LEGO®-Steinen"
+      ],
+      "specs": {
+        "Kompatibilität": "LEGO®-kompatible Standard-Steine",
+        "Herstellung": "3D-Druck",
+        "Entnahme": "Mit Loch, per Schere oder Werkzeug",
+        "Haltekraft": "Hoch"
+      },
+      "images": [],
+      "buyUrl": "https://www.ebay.de/usr/3d-shooop",
+      "unitPrice": 0.2,
+      "bundles": [
+        {
+          "quantity": 10,
+          "price": 2,
+          "pricePerPiece": 0.2,
+          "discountPercent": 0,
+          "available": true,
+          "buyUrl": "https://www.ebay.de/usr/3d-shooop"
+        },
+        {
+          "quantity": 25,
+          "price": 4.5,
+          "pricePerPiece": 0.18,
+          "discountPercent": 10,
+          "available": true,
+          "buyUrl": "https://www.ebay.de/usr/3d-shooop"
+        },
+        {
+          "quantity": 50,
+          "price": 8,
+          "pricePerPiece": 0.16,
+          "discountPercent": 20,
+          "available": true,
+          "buyUrl": "https://www.ebay.de/usr/3d-shooop"
+        },
+        {
+          "quantity": 100,
+          "price": 14,
+          "pricePerPiece": 0.14,
+          "discountPercent": 30,
+          "available": true,
+          "buyUrl": "https://www.ebay.de/usr/3d-shooop"
+        }
+      ]
+    },
+    {
+      "id": "bricklock-light",
+      "sku": "BL-LGT",
+      "name": "BrickLock Light",
+      "tagline": "Die schlanke Variante für schnelles Umbauen.",
+      "description": "Der BrickLock Light ist dünner als der BrickLock und hat kein Loch. Dadurch lassen sich die Steine mit weniger Kraft wieder trennen. Der normale BrickLock ist für längere Konstruktionen gedacht und sitzt fester. Der Light ist die richtige Wahl, wenn du viel ausprobierst und oft umbaust.",
+      "features": [
+        "Verbindet zwei Standard-Steine an der Unterseite",
+        "Dünner Aufbau, leicht zu lösen",
+        "Ohne Loch – kompakt und schlank",
+        "Ideal für Konstruktionen, die du oft veränderst",
+        "3D-gedruckt, kompatibel mit LEGO®-Steinen"
+      ],
+      "specs": {
+        "Kompatibilität": "LEGO®-kompatible Standard-Steine",
+        "Herstellung": "3D-Druck",
+        "Entnahme": "Ohne Werkzeug, leicht lösbar",
+        "Haltekraft": "Mittel"
+      },
+      "images": [],
+      "buyUrl": "https://www.ebay.de/usr/3d-shooop",
+      "unitPrice": 0.2,
+      "bundles": [
+        {
+          "quantity": 10,
+          "price": 2,
+          "pricePerPiece": 0.2,
+          "discountPercent": 0,
+          "available": true,
+          "buyUrl": "https://www.ebay.de/usr/3d-shooop"
+        },
+        {
+          "quantity": 25,
+          "price": 4.5,
+          "pricePerPiece": 0.18,
+          "discountPercent": 10,
+          "available": true,
+          "buyUrl": "https://www.ebay.de/usr/3d-shooop"
+        },
+        {
+          "quantity": 50,
+          "price": 8,
+          "pricePerPiece": 0.16,
+          "discountPercent": 20,
+          "available": true,
+          "buyUrl": "https://www.ebay.de/usr/3d-shooop"
+        },
+        {
+          "quantity": 100,
+          "price": 14,
+          "pricePerPiece": 0.14,
+          "discountPercent": 30,
+          "available": true,
+          "buyUrl": "https://www.ebay.de/usr/3d-shooop"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist ein BrickLock?",
+      "a": "Ein kleiner 3D-gedruckter Verbinder, mit dem du zwei Standard-Steine an den Löchern auf der Unterseite miteinander verbinden kannst."
+    },
+    {
+      "q": "Was ist der Unterschied zwischen BrickLock und BrickLock Light?",
+      "a": "Der BrickLock ist dicker und hält fester; er hat ein Loch, damit man ihn bei Bedarf herausholen kann. Der BrickLock Light ist dünner, hat kein Loch und lässt sich leichter lösen. Er ist für Konstruktionen gedacht, die du häufiger veränderst."
+    },
+    {
+      "q": "Wie bekomme ich einen BrickLock wieder heraus?",
+      "a": "Beim BrickLock kannst du mit einer Schere oder einem ähnlichen, schmalen Werkzeug in das Loch greifen und den Verbinder herausziehen. Der BrickLock Light lässt sich ohne Werkzeug leichter lösen."
+    },
+    {
+      "q": "Gibt es Mengenrabatt?",
+      "a": "Ja. Je größer das Bundle, desto niedriger der Preis pro Stück. Die Rabatte siehst du direkt bei jedem Bundle."
+    },
+    {
+      "q": "Wie bezahle ich und wie wird geliefert?",
+      "a": "Der Kauf läuft über eBay. Mit Klick auf Kaufen wirst du zum Angebot weitergeleitet. Zahlungsarten und Versandkosten siehst du dort."
+    },
+    {
+      "q": "Ist das ein Original-LEGO®-Produkt?",
+      "a": "Nein. Unsere Teile sind eigene Produkte, die mit LEGO®-Steinen kompatibel sind. Wir sind nicht mit der LEGO Gruppe verbunden."
+    }
+  ]
+}

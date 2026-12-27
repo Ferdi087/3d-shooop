@@ -1,0 +1,3 @@
+Hier kannst du deine Produktbilder ablegen (jpg, png, webp, avif – jedes Format/Seitenverhältnis ist ok).
+Danach in shop.config.js beim Produkt eintragen, z. B.:  images: ["bricklock-1.jpg", "bricklock-2.jpg"]
+Tipp: Bilder auf ca. 1600 px Kantenlänge verkleinern, damit die Seite schnell lädt.
